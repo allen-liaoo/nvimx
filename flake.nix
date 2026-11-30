@@ -1,10 +1,8 @@
 {
   description = "Project-based, modular Neovim configuration via NixVim.";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixvim = {
-      url = "github:nix-community/nixvim"; # Dont follow nixpkgs; see: https://nix-community.github.io/nixvim/user-guide/faq.html#how-do-i-solve-name-cannot-be-found-in-pkgs
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/nixvim";
     };
     winresize = {
       url = "github:pogyomo/winresize.nvim";
@@ -12,12 +10,12 @@
     };
     coil-nvim = {
       url = "github:allen-liaoo/coil.nvim";
-      inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixvim.follows = "nixvim";
     };
   };
 
-  outputs = { self, nixpkgs, nixvim, ... }@inputs: let
+  outputs = { self, nixvim, ... }@inputs: let
+    nixpkgs = nixvim.inputs.nixpkgs;
     nixvimModules = import ./presets.nix;
     forAllSystems = with nixpkgs.lib; genAttrs platforms.all;
     pkgsOf = system: import nixpkgs { inherit system; config.allowUnfree = true; };

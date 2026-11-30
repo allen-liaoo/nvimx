@@ -38,7 +38,7 @@ mkSbtDerivation {
   # Trust on first use: this hash pins sbt's resolved Maven/Ivy dependency
   # set (via the dependencies FOD below). Bump it by setting lib.fakeHash,
   # rebuilding, and copying the hash Nix reports back in.
-  depsSha256 = "sha256-jB78dfZs8HABloReuL191At8KaJMW1eDkPtmkmJb/9A=";
+  depsSha256 = "sha256-+PziaUrkQkliEAECVcm7xsO6rZOGJIPj5HmgLGscO+o=";
 
   # The deps archive picks up absolute /nix/store paths (e.g. baked into
   # sbt's .boot/coursier caches referencing the JDK/clang used to warm them
