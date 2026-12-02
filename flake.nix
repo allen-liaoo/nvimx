@@ -58,7 +58,7 @@
             nixpkgsName = "nixpkgs";
             flakeInputs.nixvim = "nixvimConfigurations.${system}.default";
           };
-          plugins.coil.images.enable = true;
+          plugins.coil.thumbnails.enable = true;
         };
         nixvimPkg = self.makeNvimxWithModule system nixvimModule;
         nvimx-update = pkgs.callPackage ./pkgs/nvimx-update.nix { };

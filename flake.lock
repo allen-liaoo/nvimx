@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795032254,
-        "narHash": "sha256-HHAk0CzXTldgdbFhqMagVcyIFvWdq8Cl/EzVn4y+pKI=",
+        "lastModified": 1796184166,
+        "narHash": "sha256-IN0rg7dL8lpfHDcm84017neTbPnr795XJ2G2Hrg3TBc=",
         "owner": "allen-liaoo",
         "repo": "coil.nvim",
-        "rev": "b86722132d0c2d2e4968c9848a51d7a51b318ff2",
+        "rev": "a0fa802dcc074d18ef14886cd4bf259fc6e61cde",
         "type": "github"
       },
       "original": {
