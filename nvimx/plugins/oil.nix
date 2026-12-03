@@ -21,7 +21,6 @@
         "<C-t>" = { __unkeyed-1 = "actions.select"; opts.tab = true; };
         "<C-p>" = { __unkeyed-1 = "actions.preview"; };
         "<C-c>" = { __unkeyed-1 = "actions.close"; mode = "n"; };
-        "<C-l>" = { __unkeyed-1 =  "actions.refresh"; };
         "-" = { __unkeyed-1 = "actions.parent"; mode = "n"; };
         "_" = { __unkeyed-1 = "actions.open_cwd"; mode = "n"; };
         "`" = { __unkeyed-1 = "actions.cd"; mode = "n"; };
