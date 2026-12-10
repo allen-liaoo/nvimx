@@ -11,6 +11,7 @@
     coil-nvim = {
       url = "github:allen-liaoo/coil.nvim";
       inputs.nixvim.follows = "nixvim";
+      inputs.nixpkgs.follows = "nixvim/nixpkgs";
     };
   };
 
