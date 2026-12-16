@@ -11,6 +11,7 @@ _:
     ./lua.nix
     ./markdown.nix
     ./nix.nix
+    ./rocq.nix
     ./rust.nix
     ./shells.nix
     ./typst.nix

@@ -15,6 +15,7 @@ in
   lua = base // { nvimx.preset.lua.enable = true; };
   markdown = base // { nvimx.preset.markdown.enable = true; };
   nix = base // { nvimx.preset.nix.enable = true; };
+  rocq = base // { nvimx.preset.rocq.enable = true; };
   rust = base // { nvimx.preset.rust.enable = true; };
   shells = base // { nvimx.preset.shells.enable = true; };
   typst = base // { nvimx.preset.typst.enable = true; };
