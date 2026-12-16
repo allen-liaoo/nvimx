@@ -35,6 +35,8 @@
       markdown
       markdown_inline
       latex
+      html # inline html, comments
+      yaml # frontmatter
     ];
   };
 }
