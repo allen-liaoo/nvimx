@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 
@@ -20,12 +21,20 @@
         enabled = true;
         preset = "none";
         render_modes = true;
+        latex = {
+          enabled = true;
+          converter = [ "utftex" ];
+        };
       };
     };
+
+    # latex -> unicode converter used by render-markdown
+    extraPackages = [ pkgs.libtexprintf ];
 
     plugins.treesitter.grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
       markdown
       markdown_inline
+      latex
     ];
   };
 }
