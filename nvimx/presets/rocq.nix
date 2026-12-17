@@ -5,9 +5,6 @@
   ...
 }:
 
-# Coqtail does everything it can (proof stepping, goal/info panels, syntax, indent, go to
-# definition, Check/About/Print/...); coq-lsp only adds what Coqtail lacks (live diagnostics,
-# completion, document symbols, code actions), with its overlapping features turned off
 let
   cfg = config.nvimx.preset.rocq;
   rocqPkgs = cfg.rocqPackages;
@@ -38,16 +35,6 @@ in
   options.nvimx.preset.rocq = {
     enable = lib.mkEnableOption "rocq";
 
-    rocqPackages = lib.mkOption {
-      type = lib.types.attrs;
-      default = pkgs.rocqPackages;
-    };
-
-    package = lib.mkOption {
-      type = lib.types.nullOr lib.types.package;
-      default = rocqPkgs.coq-lsp;
-    };
-
     rocqPackage = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
       # the coq compat package, since Coqtail launches `coqidetop` (not in rocq-core)
@@ -57,11 +44,18 @@ in
       '';
     };
 
+    coqtailPackage = lib.mkPackageOption pkgs.vimPlugins "Coqtail" { };
+
+    rocqPackages = lib.mkOption {
+      type = lib.types.attrs;
+      default = pkgs.rocqPackages;
+    };
+
     libraries = lib.mkOption {
       type = lib.types.functionTo (lib.types.listOf lib.types.package);
       default = ps: [ ps.stdlib ];
       description = ''
-        Rocq libraries (and their dependencies) made visible to coq-lsp and Coqtail.
+        Rocq libraries (and their dependencies) made visible to Coqtail.
       '';
     };
   };
@@ -69,29 +63,29 @@ in
   config = lib.mkIf cfg.enable {
     # Coqtail's backend runs on the python3 provider
     withPython3 = true;
-    extraPlugins = [ pkgs.vimPlugins.Coqtail ];
+    extraPlugins = [ cfg.coqtailPackage ];
     globals.coqtail_coq_path = lib.mkIf (cfg.rocqPackage != null)
       "${withLibraries cfg.rocqPackage}/bin";
 
-    lsp.servers.coq_lsp = {
-      enable = true;
-      activate = true;
-      package = null;
-      config = {
-        cmd = [
-          (if cfg.package == null then "coq-lsp" else lib.getExe' (withLibraries cfg.package) "coq-lsp")
-        ];
-        root_markers = [ "_RocqProject" "_CoqProject" ".git" ".envrc" ];
-        init_options.show_notices_as_diagnostics = true;
-        on_init.__raw = ''
-          function(client)
-            -- covered by Coqtail's RocqGotoDef and Rocq Check/About
-            client.server_capabilities.definitionProvider = nil
-            client.server_capabilities.hoverProvider = nil
-          end
-        '';
-      };
-    };
+    # lsp.servers.coq_lsp = {
+    #   enable = true;
+    #   activate = true;
+    #   package = null;
+    #   config = {
+    #     cmd = [
+    #       (if cfg.package == null then "coq-lsp" else lib.getExe' (withLibraries cfg.package) "coq-lsp")
+    #     ];
+    #     root_markers = [ "_RocqProject" "_CoqProject" ".git" ".envrc" ];
+    #     init_options.show_notices_as_diagnostics = true;
+    #     on_init.__raw = ''
+    #       function(client)
+    #         -- covered by Coqtail's RocqGotoDef and Rocq Check/About
+    #         client.server_capabilities.definitionProvider = nil
+    #         client.server_capabilities.hoverProvider = nil
+    #       end
+    #     '';
+    #   };
+    # };
 
     # point the generic LSP keys at Coqtail in rocq buffers; scheduled so it runs after
     # nixvim's LspAttach keymaps
