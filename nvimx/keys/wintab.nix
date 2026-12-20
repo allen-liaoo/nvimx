@@ -51,6 +51,16 @@
       action = "<cmd>tabnext<CR>";
       options.desc = "Tab: Go right";
     }
+    {
+      key = "<C-S-left>";
+      action = "<cmd>tabprevious<CR>";
+      options.desc = "Tab: Go left";
+    }
+    {
+      key = "<C-S-right>";
+      action = "<cmd>tabnext<CR>";
+      options.desc = "Tab: Go right";
+    }
     # window/tab
     {
       key = "<C-x>";
