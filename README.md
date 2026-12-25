@@ -83,14 +83,13 @@ For more examples, see the [projects/](/projects) directory.
   | `lua` | Lua | ✅ | [lua-language-server](https://github.com/LuaLS/lua-language-server) | — |
   | `markdown`\` | Markdown | ✅ | [marksman](https://github.com/artempyanykh/marksman) | — | 
   | `nix` | Nix | ✅ | [nixd](https://github.com/nix-community/nixd/) | — |
-  | `rocq` | Rocq (Coq) | —" | [coq-lsp](https://github.com/ejgallego/coq-lsp)" | — |
+  | `rocq` | Rocq (Coq) | — | [Coqtail](https://github.com/whonore/Coqtail) | — |
   | `rust` | Rust | ✅ | [rust-analyzer](https://github.com/rust-lang/rust-analyzer) | [dap-lldb](https://github.com/julianolf/nvim-dap-lldb/) |
   | `shells` | bash, fish, zsh | ✅ | [bashls](https://github.com/bash-lsp/bash-language-server) (bash only) | — |
   | `typst` | Typst | ✅ | [tinymist](https://github.com/Myriad-Dreamin/tinymist) | — | 
 
 \*: Manually packaged here (Not in `neovim-treesitter` or `nixvim` lsps)  
 \`: Enabled by default (in `base` preset).  
-": Proof interaction, highlighting and indent come from [Coqtail](https://github.com/whonore/Coqtail) (no treesitter grammar); coq-lsp only adds diagnostics, completion, symbols and code actions.
 
 ## Credits
 Inspired by [ar-at-localhost/np](https://github.com/ar-at-localhost/np).
