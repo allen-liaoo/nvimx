@@ -82,7 +82,12 @@
       action = "<cmd>vsplit<CR>";
       options.desc = "Window: Vertical split";
     }
-  ];
+  ]
+  ++ builtins.genList (i: let n = toString (i + 1); in {
+    key = "<C-${n}>";
+    action = "<cmd>tabnext ${n}<CR>";
+    options.desc = "Tab: Go to ${n}";
+  }) 9;
 
   extraConfigLua = ''
     -- close window (or tab if last window)

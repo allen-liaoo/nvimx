@@ -57,6 +57,28 @@
       action = "<BS>"; # backspace
       mode = "i";
     }
+    # navigate to previous/next git hunk (staged and unstaged)
+    {
+      key = "]g";
+      action = "<cmd>lua require('gitsigns').nav_hunk('next', { target = 'all' })<CR>";
+      options.desc = "Git: Next hunk";
+    }
+    {
+      key = "[g";
+      action = "<cmd>lua require('gitsigns').nav_hunk('prev', { target = 'all' })<CR>";
+      options.desc = "Git: Previous hunk";
+    }
+    # navigate to previous/next unstaged git hunk
+    {
+      key = "]G";
+      action = "<cmd>Gitsigns nav_hunk next<CR>";
+      options.desc = "Git: Next unstaged hunk";
+    }
+    {
+      key = "[G";
+      action = "<cmd>Gitsigns nav_hunk prev<CR>";
+      options.desc = "Git: Previous unstaged hunk";
+    }
   ];
 
   extraConfigLua = ''
