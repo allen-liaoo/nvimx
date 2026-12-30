@@ -103,7 +103,41 @@ config = lib.mkIf (config.nvimx.preset.nix.enable) {
 
     plugins.treesitter.grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
       nix
+      # for injections into nix strings (writePython3, testScript, /* python */ '' ... '')
+      python
     ];
+
+    # nvim-treesitter only injects python into testScript directly under `nixosTest`/`runTest`.
+    # Instead, mark every string whose value ends up in a `testScript = ...` binding, at any
+    # depth (runNixOSTest, `{ nodes, ... }:`, `let ... in`, if/else, ++, lib.concatStrings, ...)
+    extraFiles."after/queries/nix/injections.scm".text = ''
+      ; extends
+      ((string_fragment) @injection.content
+        (#nixos-test-script? @injection.content)
+        (#set! injection.language "python")
+        (#set! injection.combined))
+    '';
+
+    extraConfigLuaPre = ''
+      -- true if the string reaches a `testScript = ...` binding before any other
+      -- binding (let variables, attrset values), `''${...}` or function argument default
+      vim.treesitter.query.add_predicate("nixos-test-script?", function(match, _, source, pred)
+        local node = match[pred[2]]
+        if type(node) == "table" then node = node[#node] end
+        node = node and node:parent()
+        while node do
+          local t = node:type()
+          if t == "interpolation" or t == "formal" or t == "attrpath" then
+            return false
+          elseif t == "binding" then
+            local name = node:field("attrpath")[1]
+            return name ~= nil and vim.treesitter.get_node_text(name, source) == "testScript"
+          end
+          node = node:parent()
+        end
+        return false
+      end, { force = true })
+    '';
   };
 }
 
