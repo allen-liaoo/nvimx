@@ -87,6 +87,11 @@
     key = "<C-${n}>";
     action = "<cmd>tabnext ${n}<CR>";
     options.desc = "Tab: Go to ${n}";
+  }) 9
+  ++ builtins.genList (i: let n = toString (i + 1); in {
+    key = "<C-S-${n}>";
+    action = "<cmd>lua tab_move_to(${n})<CR>";
+    options.desc = "Tab: Move to ${n}";
   }) 9;
 
   extraConfigLua = ''
@@ -139,6 +144,15 @@
       if win_before == win_after then
         vim.cmd(cmd_fallback == "h" and "tabprevious" or "tabnext")
       end
+    end
+
+    -- move current tab so it ends up at position n (clamped to last tab)
+    -- :tabmove N places the tab *after* tab N, so moving left needs N-1
+    function tab_move_to(n)
+      local cur = vim.fn.tabpagenr()
+      n = math.min(n, vim.fn.tabpagenr('$'))
+      if n == cur then return end
+      vim.cmd("tabmove " .. (n < cur and n - 1 or n))
     end
   '';
 }
